@@ -1,104 +1,175 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Solicitação de Manutenção</title>
+<title>Leão Tur | Manutenção da Frota</title>
 
 <style>
 
 *{
-    box-sizing:border-box;
     margin:0;
     padding:0;
-    font-family:Arial, Helvetica, sans-serif;
+    box-sizing:border-box;
+    font-family:Segoe UI,sans-serif;
 }
 
 body{
-    background:#f4f6f9;
+    background:#f5f5f5;
     padding:15px;
 }
 
 .container{
-    max-width:600px;
+    max-width:700px;
     margin:auto;
-    background:white;
-    border-radius:15px;
-    padding:20px;
-    box-shadow:0 3px 10px rgba(0,0,0,.15);
 }
 
-h1{
+.card{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    margin-bottom:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+.logo{
+    width:420px;
+    max-width:100%;
+    display:block;
+    margin:auto;
+}
+
+.titulo{
     text-align:center;
-    color:#005a9c;
-    margin-bottom:20px;
+    font-size:30px;
+    font-weight:bold;
+    color:#8B6A2B;
+    margin-top:15px;
+}
+
+.subtitulo{
+    text-align:center;
+    color:#666;
+    margin-top:8px;
 }
 
 label{
     display:block;
-    margin-top:15px;
-    margin-bottom:5px;
+    margin-bottom:10px;
+    font-weight:600;
+}
+
+.grid-onibus{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+}
+
+.onibus{
+    padding:15px;
+    text-align:center;
+    background:#f1f1f1;
+    border:2px solid transparent;
+    border-radius:12px;
+    cursor:pointer;
     font-weight:bold;
+    transition:.3s;
 }
 
-input, select, textarea{
-    width:100%;
-    padding:12px;
-    border:1px solid #ccc;
-    border-radius:10px;
+.onibus:hover{
+    background:#e8e8e8;
 }
 
-textarea{
-    min-height:140px;
-    resize:vertical;
+.onibus.selecionado{
+    background:#8B6A2B;
+    color:white;
+    border-color:#6b501f;
+}
+
+.info{
+    background:#fafafa;
+    padding:14px;
+    border-radius:12px;
+    border-left:5px solid #C9A55C;
 }
 
 .btn{
     width:100%;
-    padding:15px;
     border:none;
-    border-radius:10px;
-    margin-top:10px;
-    cursor:pointer;
+    padding:16px;
+    border-radius:12px;
     font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
 }
 
-.voice{
-    background:#0078d4;
+.btn-voz{
+    background:#8B6A2B;
     color:white;
 }
 
-.record{
-    background:#ff9800;
-    color:white;
-}
-
-.send{
+.btn-enviar{
     background:#28a745;
     color:white;
 }
 
-.stop{
-    background:#dc3545;
-    color:white;
+textarea{
+    width:100%;
+    padding:15px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    min-height:140px;
+    resize:none;
 }
 
-audio{
+input[type="file"]{
     width:100%;
-    margin-top:10px;
 }
 
 .preview{
-    margin-top:10px;
     width:100%;
-    border-radius:10px;
+    margin-top:10px;
+    border-radius:12px;
+    display:none;
 }
 
 .status{
     text-align:center;
+    color:#8B6A2B;
+    margin-top:12px;
+    font-weight:600;
+}
+
+.sucesso{
+    background:#e8f5e9;
+    color:#2e7d32;
+    padding:15px;
+    border-radius:12px;
     margin-top:10px;
-    color:#555;
+    display:none;
+    text-align:center;
+    font-weight:bold;
+}
+
+.footer{
+    text-align:center;
+    color:#999;
+    font-size:12px;
+    margin-top:10px;
+}
+
+@media(max-width:500px){
+
+.grid-onibus{
+    grid-template-columns:1fr;
+}
+
+.titulo{
+    font-size:24px;
+}
+
 }
 
 </style>
@@ -108,173 +179,226 @@ audio{
 
 <div class="container">
 
-<h1>🔧 Solicitação de Manutenção</h1>
+<div class="card">
 
-<label>Unidade</label>
-<input type="text" placeholder="Ex: ETA São Cristóvão">
+    <img src="LogoLeaoTur.png"
+         class="logo"
+         alt="Leão Tur">
 
-<label>Tipo de Serviço</label>
-<select>
-    <option>Selecione</option>
-    <option>Hidráulica</option>
-    <option>Elétrica</option>
-    <option>Mecânica</option>
-    <option>Civil</option>
-    <option>Automação</option>
-</select>
+    <div class="titulo">
+        Portal de Manutenção da Frota
+    </div>
 
-<label>Descrição da Ocorrência</label>
+    <div class="subtitulo">
+        Leão Tur Transporte e Turismo
+    </div>
 
-<textarea id="descricao"
-placeholder="Clique no microfone e fale o problema"></textarea>
+</div>
 
-<button class="btn voice" onclick="iniciarReconhecimento()">
-🎤 Falar
-</button>
+<div class="card">
 
-<div class="status" id="statusTexto"></div>
+    <label>🚌 Selecione o Veículo</label>
 
-<label>Áudio da Solicitação</label>
+    <div class="grid-onibus">
 
-<button class="btn record" id="btnGravar">
-🎙️ Gravar Áudio
-</button>
+        <div class="onibus selecionado">LT-001</div>
+        <div class="onibus">LT-002</div>
+        <div class="onibus">LT-003</div>
+        <div class="onibus">LT-004</div>
+        <div class="onibus">LT-005</div>
+        <div class="onibus">LT-006</div>
+        <div class="onibus">LT-007</div>
+        <div class="onibus">LT-008</div>
+        <div class="onibus">LT-009</div>
+        <div class="onibus">LT-010</div>
 
-<button class="btn stop" id="btnParar">
-⏹️ Parar Gravação
-</button>
+    </div>
 
-<audio id="audioPlayer" controls></audio>
+</div>
 
-<label>Foto</label>
+<div class="card">
 
-<input
-type="file"
-accept="image/*"
-capture="environment"
-id="foto">
+    <label>📅 Data e Hora</label>
 
-<img id="preview" class="preview"/>
+    <div class="info" id="dataHora"></div>
 
-<button class="btn send">
-✅ Enviar Solicitação
-</button>
+</div>
+
+<div class="card">
+
+    <button class="btn btn-voz"
+            onclick="iniciarReconhecimento()">
+
+        🎤 Registrar Ocorrência por Voz
+
+    </button>
+
+    <div class="status" id="status">
+        Clique e fale a ocorrência
+    </div>
+
+</div>
+
+<div class="card">
+
+    <label>📝 Descrição da Ocorrência</label>
+
+    <textarea id="descricao"
+    placeholder="A ocorrência aparecerá aqui..."></textarea>
+
+</div>
+
+<div class="card">
+
+    <label>📷 Evidência Fotográfica</label>
+
+    <input type="file"
+           accept="image/*"
+           capture="environment"
+           id="foto">
+
+    <img id="preview" class="preview">
+
+</div>
+
+<div class="card">
+
+    <button class="btn btn-enviar"
+            onclick="enviarOcorrencia()">
+
+        ✅ ENVIAR SOLICITAÇÃO
+
+    </button>
+
+    <div class="sucesso"
+         id="sucesso">
+
+        Solicitação registrada com sucesso.
+
+    </div>
+
+</div>
+
+<div class="footer">
+
+MVP Demonstrativo • Leão Tur
+
+</div>
 
 </div>
 
 <script>
 
-// ==========================
-// RECONHECIMENTO DE VOZ
-// ==========================
+let veiculoSelecionado = "LT-001";
+
+document.querySelectorAll(".onibus").forEach(card=>{
+
+    card.addEventListener("click",()=>{
+
+        document.querySelectorAll(".onibus")
+        .forEach(c=>c.classList.remove("selecionado"));
+
+        card.classList.add("selecionado");
+
+        veiculoSelecionado = card.innerText;
+
+    });
+
+});
+
+function atualizarDataHora(){
+
+    document.getElementById('dataHora')
+    .innerHTML =
+    new Date().toLocaleString('pt-BR');
+
+}
+
+atualizarDataHora();
 
 function iniciarReconhecimento(){
 
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if(!SpeechRecognition){
+
+        alert("Reconhecimento de voz não suportado.");
+
+        return;
+    }
+
     const recognition =
-        new (window.SpeechRecognition ||
-             window.webkitSpeechRecognition)();
+        new SpeechRecognition();
 
     recognition.lang = 'pt-BR';
+
     recognition.start();
 
-    document.getElementById('statusTexto')
+    document.getElementById("status")
     .innerHTML = "🎤 Ouvindo...";
 
-    recognition.onresult = function(e){
+    recognition.onresult = function(event){
 
-        const texto =
-        e.results[0][0].transcript;
+        document.getElementById("descricao")
+        .value =
+        event.results[0][0].transcript;
 
-        document.getElementById('descricao')
-        .value += texto + " ";
+        document.getElementById("status")
+        .innerHTML =
+        "✅ Ocorrência registrada";
 
-        document.getElementById('statusTexto')
-        .innerHTML = "✅ Texto registrado";
-    };
-
-    recognition.onerror = function(){
-
-        document.getElementById('statusTexto')
-        .innerHTML = "❌ Erro no reconhecimento";
     }
 
 }
 
-// ==========================
-// PREVIEW FOTO
-// ==========================
-
-document
-.getElementById("foto")
+document.getElementById("foto")
 .addEventListener("change", function(evt){
 
-    let arquivo = evt.target.files[0];
+    const arquivo = evt.target.files[0];
 
     if(!arquivo) return;
 
-    let reader = new FileReader();
+    const reader = new FileReader();
 
     reader.onload = function(e){
 
-        document
-        .getElementById("preview")
-        .src = e.target.result;
+        const img =
+        document.getElementById("preview");
+
+        img.src = e.target.result;
+
+        img.style.display = "block";
+
     }
 
     reader.readAsDataURL(arquivo);
+
 });
 
-// ==========================
-// GRAVAÇÃO DE AUDIO
-// ==========================
+function enviarOcorrencia(){
 
-let mediaRecorder;
-let chunks = [];
+    const descricao =
+    document.getElementById("descricao").value;
 
-document
-.getElementById("btnGravar")
-.onclick = async function(){
+    if(!descricao.trim()){
 
-    const stream =
-    await navigator.mediaDevices
-    .getUserMedia({audio:true});
+        alert(
+            "Informe a ocorrência."
+        );
 
-    mediaRecorder =
-    new MediaRecorder(stream);
-
-    mediaRecorder.start();
-
-    chunks = [];
-
-    mediaRecorder.ondataavailable =
-    function(e){
-        chunks.push(e.data);
+        return;
     }
 
-    alert("Gravação iniciada");
-};
+    document.getElementById("sucesso")
+    .style.display = "block";
 
-document
-.getElementById("btnParar")
-.onclick = function(){
+    console.log(
+        "Veículo:",
+        veiculoSelecionado
+    );
 
-    mediaRecorder.stop();
-
-    mediaRecorder.onstop = function(){
-
-        const blob =
-        new Blob(chunks,
-        {type:'audio/webm'});
-
-        const audioURL =
-        URL.createObjectURL(blob);
-
-        document
-        .getElementById("audioPlayer")
-        .src = audioURL;
-    }
-
-    alert("Gravação encerrada");
 }
 
 </script>
