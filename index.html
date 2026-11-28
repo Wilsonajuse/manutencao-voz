@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Leão Tur | Manutenção da Frota</title>
+<title>Leão Tur | Registro de Ocorrências</title>
 
 <style>
 
@@ -13,7 +13,7 @@
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Segoe UI,sans-serif;
+    font-family:Segoe UI, sans-serif;
 }
 
 body{
@@ -43,22 +43,22 @@ body{
 
 .titulo{
     text-align:center;
+    color:#8B6A2B;
     font-size:30px;
     font-weight:bold;
-    color:#8B6A2B;
     margin-top:15px;
 }
 
 .subtitulo{
     text-align:center;
     color:#666;
-    margin-top:8px;
+    margin-top:10px;
 }
 
 label{
     display:block;
     margin-bottom:10px;
-    font-weight:600;
+    font-weight:bold;
 }
 
 .grid-onibus{
@@ -68,41 +68,46 @@ label{
 }
 
 .onibus{
+    background:#f1f1f1;
     padding:15px;
     text-align:center;
-    background:#f1f1f1;
-    border:2px solid transparent;
     border-radius:12px;
     cursor:pointer;
+    border:2px solid transparent;
     font-weight:bold;
     transition:.3s;
 }
 
 .onibus:hover{
-    background:#e8e8e8;
+    background:#e6e6e6;
 }
 
 .onibus.selecionado{
     background:#8B6A2B;
     color:white;
-    border-color:#6b501f;
 }
 
-.info{
-    background:#fafafa;
-    padding:14px;
+textarea{
+    width:100%;
+    min-height:140px;
+    padding:15px;
     border-radius:12px;
-    border-left:5px solid #C9A55C;
+    border:1px solid #ddd;
+    resize:none;
+}
+
+input[type="file"]{
+    width:100%;
 }
 
 .btn{
     width:100%;
     border:none;
-    padding:16px;
     border-radius:12px;
+    padding:16px;
+    cursor:pointer;
     font-size:16px;
     font-weight:bold;
-    cursor:pointer;
 }
 
 .btn-voz{
@@ -110,22 +115,9 @@ label{
     color:white;
 }
 
-.btn-enviar{
-    background:#28a745;
+.btn-preview{
+    background:#1f2937;
     color:white;
-}
-
-textarea{
-    width:100%;
-    padding:15px;
-    border-radius:12px;
-    border:1px solid #ddd;
-    min-height:140px;
-    resize:none;
-}
-
-input[type="file"]{
-    width:100%;
 }
 
 .preview{
@@ -137,19 +129,8 @@ input[type="file"]{
 
 .status{
     text-align:center;
-    color:#8B6A2B;
     margin-top:12px;
-    font-weight:600;
-}
-
-.sucesso{
-    background:#e8f5e9;
-    color:#2e7d32;
-    padding:15px;
-    border-radius:12px;
-    margin-top:10px;
-    display:none;
-    text-align:center;
+    color:#8B6A2B;
     font-weight:bold;
 }
 
@@ -157,10 +138,52 @@ input[type="file"]{
     text-align:center;
     color:#999;
     font-size:12px;
-    margin-top:10px;
 }
 
-@media(max-width:500px){
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.6);
+    justify-content:center;
+    align-items:center;
+    padding:15px;
+    z-index:999;
+}
+
+.modal-content{
+    background:white;
+    width:100%;
+    max-width:550px;
+    padding:25px;
+    border-radius:20px;
+}
+
+.resumo{
+    background:#f8f8f8;
+    border-radius:12px;
+    padding:15px;
+    margin:20px 0;
+}
+
+.resumo p{
+    margin-bottom:10px;
+}
+
+.btn-confirmar{
+    background:#16a34a;
+    color:white;
+}
+
+.btn-voltar{
+    background:#dc2626;
+    color:white;
+}
+
+@media(max-width:600px){
 
 .grid-onibus{
     grid-template-columns:1fr;
@@ -168,6 +191,10 @@ input[type="file"]{
 
 .titulo{
     font-size:24px;
+}
+
+.logo{
+    width:280px;
 }
 
 }
@@ -181,107 +208,151 @@ input[type="file"]{
 
 <div class="card">
 
-    <img src="LogoLeaoTur.png"
-         class="logo"
-         alt="Leão Tur">
+<img src="LogoLeaoTur.png"
+class="logo"
+alt="Leão Tur">
 
-    <div class="titulo">
-        Portal de Manutenção da Frota
-    </div>
+<div class="titulo">
+Central de Registro de Ocorrências
+</div>
 
-    <div class="subtitulo">
-        Leão Tur Transporte e Turismo
-    </div>
+<div class="subtitulo">
+Leão Tur Transporte e Turismo
+</div>
 
 </div>
 
 <div class="card">
 
-    <label>🚌 Selecione o Veículo</label>
+<label>🚌 Selecione o Veículo</label>
 
-    <div class="grid-onibus">
+<div class="grid-onibus">
 
-        <div class="onibus selecionado">LT-001</div>
-        <div class="onibus">LT-002</div>
-        <div class="onibus">LT-003</div>
-        <div class="onibus">LT-004</div>
-        <div class="onibus">LT-005</div>
-        <div class="onibus">LT-006</div>
-        <div class="onibus">LT-007</div>
-        <div class="onibus">LT-008</div>
-        <div class="onibus">LT-009</div>
-        <div class="onibus">LT-010</div>
+<div class="onibus selecionado">LT-001</div>
+<div class="onibus">LT-002</div>
+<div class="onibus">LT-003</div>
+<div class="onibus">LT-004</div>
+<div class="onibus">LT-005</div>
+<div class="onibus">LT-006</div>
+<div class="onibus">LT-007</div>
+<div class="onibus">LT-008</div>
+<div class="onibus">LT-009</div>
+<div class="onibus">LT-010</div>
 
-    </div>
+</div>
 
 </div>
 
 <div class="card">
 
-    <label>📅 Data e Hora</label>
+<button
+class="btn btn-voz"
+onclick="iniciarReconhecimento()">
 
-    <div class="info" id="dataHora"></div>
+🎤 Registrar Ocorrência por Voz
+
+</button>
+
+<div id="status" class="status">
+Clique e fale a ocorrência.
+</div>
 
 </div>
 
 <div class="card">
 
-    <button class="btn btn-voz"
-            onclick="iniciarReconhecimento()">
+<label>📝 Descrição da Ocorrência</label>
 
-        🎤 Registrar Ocorrência por Voz
-
-    </button>
-
-    <div class="status" id="status">
-        Clique e fale a ocorrência
-    </div>
+<textarea
+id="descricao"
+placeholder="A ocorrência aparecerá aqui..."></textarea>
 
 </div>
 
 <div class="card">
 
-    <label>📝 Descrição da Ocorrência</label>
+<label>📷 Evidência Fotográfica</label>
 
-    <textarea id="descricao"
-    placeholder="A ocorrência aparecerá aqui..."></textarea>
+<input
+type="file"
+accept="image/*"
+capture="environment"
+id="foto">
 
-</div>
-
-<div class="card">
-
-    <label>📷 Evidência Fotográfica</label>
-
-    <input type="file"
-           accept="image/*"
-           capture="environment"
-           id="foto">
-
-    <img id="preview" class="preview">
+<img
+id="preview"
+class="preview">
 
 </div>
 
 <div class="card">
 
-    <button class="btn btn-enviar"
-            onclick="enviarOcorrencia()">
+<button
+class="btn btn-preview"
+onclick="abrirResumo()">
 
-        ✅ ENVIAR SOLICITAÇÃO
+📋 VISUALIZAR RESUMO
 
-    </button>
-
-    <div class="sucesso"
-         id="sucesso">
-
-        Solicitação registrada com sucesso.
-
-    </div>
+</button>
 
 </div>
 
 <div class="footer">
-
 MVP Demonstrativo • Leão Tur
+</div>
+
+</div>
+
+<div id="modalResumo" class="modal">
+
+<div class="modal-content">
+
+<h2 style="color:#8B6A2B;">
+📋 Resumo da Ocorrência
+</h2>
+
+<div class="resumo">
+
+<p>
+<strong>Veículo:</strong>
+<span id="resVeiculo"></span>
+</p>
+
+<p>
+<strong>Data/Hora:</strong>
+<span id="resData"></span>
+</p>
+
+<p>
+<strong>Descrição:</strong>
+</p>
+
+<p id="resDescricao"></p>
+
+<p>
+<strong>Foto:</strong>
+<span id="resFoto"></span>
+</p>
+
+</div>
+
+<button
+class="btn btn-confirmar"
+onclick="confirmarRegistro()">
+
+✅ CONFIRMAR REGISTRO
+
+</button>
+
+<br><br>
+
+<button
+class="btn btn-voltar"
+onclick="fecharResumo()">
+
+↩ VOLTAR E EDITAR
+
+</button>
 
 </div>
 
@@ -291,113 +362,157 @@ MVP Demonstrativo • Leão Tur
 
 let veiculoSelecionado = "LT-001";
 
-document.querySelectorAll(".onibus").forEach(card=>{
+document.querySelectorAll(".onibus")
+.forEach(item=>{
 
-    card.addEventListener("click",()=>{
+item.addEventListener("click",()=>{
 
-        document.querySelectorAll(".onibus")
-        .forEach(c=>c.classList.remove("selecionado"));
+document.querySelectorAll(".onibus")
+.forEach(x=>x.classList.remove("selecionado"));
 
-        card.classList.add("selecionado");
+item.classList.add("selecionado");
 
-        veiculoSelecionado = card.innerText;
-
-    });
+veiculoSelecionado =
+item.innerText;
 
 });
 
-function atualizarDataHora(){
-
-    document.getElementById('dataHora')
-    .innerHTML =
-    new Date().toLocaleString('pt-BR');
-
-}
-
-atualizarDataHora();
+});
 
 function iniciarReconhecimento(){
 
-    const SpeechRecognition =
-        window.SpeechRecognition ||
-        window.webkitSpeechRecognition;
+const SpeechRecognition =
+window.SpeechRecognition ||
+window.webkitSpeechRecognition;
 
-    if(!SpeechRecognition){
+if(!SpeechRecognition){
 
-        alert("Reconhecimento de voz não suportado.");
+alert(
+"Reconhecimento de voz não suportado."
+);
 
-        return;
-    }
+return;
 
-    const recognition =
-        new SpeechRecognition();
+}
 
-    recognition.lang = 'pt-BR';
+const recognition =
+new SpeechRecognition();
 
-    recognition.start();
+recognition.lang="pt-BR";
 
-    document.getElementById("status")
-    .innerHTML = "🎤 Ouvindo...";
+recognition.start();
 
-    recognition.onresult = function(event){
+document.getElementById("status")
+.innerHTML =
+"🎤 Ouvindo ocorrência...";
 
-        document.getElementById("descricao")
-        .value =
-        event.results[0][0].transcript;
+recognition.onresult = function(event){
 
-        document.getElementById("status")
-        .innerHTML =
-        "✅ Ocorrência registrada";
+document.getElementById("descricao")
+.value =
+event.results[0][0].transcript;
 
-    }
+document.getElementById("status")
+.innerHTML =
+"✅ Ocorrência registrada.";
+
+}
 
 }
 
 document.getElementById("foto")
-.addEventListener("change", function(evt){
+.addEventListener("change",function(evt){
 
-    const arquivo = evt.target.files[0];
+const arquivo =
+evt.target.files[0];
 
-    if(!arquivo) return;
+if(!arquivo) return;
 
-    const reader = new FileReader();
+const reader =
+new FileReader();
 
-    reader.onload = function(e){
+reader.onload = function(e){
 
-        const img =
-        document.getElementById("preview");
+const img =
+document.getElementById("preview");
 
-        img.src = e.target.result;
+img.src =
+e.target.result;
 
-        img.style.display = "block";
+img.style.display =
+"block";
 
-    }
+}
 
-    reader.readAsDataURL(arquivo);
+reader.readAsDataURL(arquivo);
 
 });
 
-function enviarOcorrencia(){
+function abrirResumo(){
 
-    const descricao =
-    document.getElementById("descricao").value;
+const descricao =
+document.getElementById("descricao").value;
 
-    if(!descricao.trim()){
+if(descricao.trim()===""){
 
-        alert(
-            "Informe a ocorrência."
-        );
+alert(
+"Informe a ocorrência."
+);
 
-        return;
-    }
+return;
 
-    document.getElementById("sucesso")
-    .style.display = "block";
+}
 
-    console.log(
-        "Veículo:",
-        veiculoSelecionado
-    );
+document.getElementById("resVeiculo")
+.innerHTML =
+veiculoSelecionado;
+
+document.getElementById("resDescricao")
+.innerHTML =
+descricao;
+
+document.getElementById("resData")
+.innerHTML =
+new Date().toLocaleString("pt-BR");
+
+const foto =
+document.getElementById("foto")
+.files.length > 0;
+
+document.getElementById("resFoto")
+.innerHTML =
+foto
+? "Foto anexada"
+: "Não informada";
+
+document.getElementById("modalResumo")
+.style.display =
+"flex";
+
+}
+
+function fecharResumo(){
+
+document.getElementById("modalResumo")
+.style.display =
+"none";
+
+}
+
+function confirmarRegistro(){
+
+alert(
+
+"✅ Registro confirmado!\n\n" +
+
+"Veículo: " +
+veiculoSelecionado
+
+);
+
+document.getElementById("modalResumo")
+.style.display =
+"none";
 
 }
 
