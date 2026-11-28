@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Solicitação de Manutenção</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    padding:15px;
+}
+
+.container{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 3px 10px rgba(0,0,0,.15);
+}
+
+h1{
+    text-align:center;
+    color:#005a9c;
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:10px;
+}
+
+textarea{
+    min-height:140px;
+    resize:vertical;
+}
+
+.btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    margin-top:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.voice{
+    background:#0078d4;
+    color:white;
+}
+
+.record{
+    background:#ff9800;
+    color:white;
+}
+
+.send{
+    background:#28a745;
+    color:white;
+}
+
+.stop{
+    background:#dc3545;
+    color:white;
+}
+
+audio{
+    width:100%;
+    margin-top:10px;
+}
+
+.preview{
+    margin-top:10px;
+    width:100%;
+    border-radius:10px;
+}
+
+.status{
+    text-align:center;
+    margin-top:10px;
+    color:#555;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔧 Solicitação de Manutenção</h1>
+
+<label>Unidade</label>
+<input type="text" placeholder="Ex: ETA São Cristóvão">
+
+<label>Tipo de Serviço</label>
+<select>
+    <option>Selecione</option>
+    <option>Hidráulica</option>
+    <option>Elétrica</option>
+    <option>Mecânica</option>
+    <option>Civil</option>
+    <option>Automação</option>
+</select>
+
+<label>Descrição da Ocorrência</label>
+
+<textarea id="descricao"
+placeholder="Clique no microfone e fale o problema"></textarea>
+
+<button class="btn voice" onclick="iniciarReconhecimento()">
+🎤 Falar
+</button>
+
+<div class="status" id="statusTexto"></div>
+
+<label>Áudio da Solicitação</label>
+
+<button class="btn record" id="btnGravar">
+🎙️ Gravar Áudio
+</button>
+
+<button class="btn stop" id="btnParar">
+⏹️ Parar Gravação
+</button>
+
+<audio id="audioPlayer" controls></audio>
+
+<label>Foto</label>
+
+<input
+type="file"
+accept="image/*"
+capture="environment"
+id="foto">
+
+<img id="preview" class="preview"/>
+
+<button class="btn send">
+✅ Enviar Solicitação
+</button>
+
+</div>
+
+<script>
+
+// ==========================
+// RECONHECIMENTO DE VOZ
+// ==========================
+
+function iniciarReconhecimento(){
+
+    const recognition =
+        new (window.SpeechRecognition ||
+             window.webkitSpeechRecognition)();
+
+    recognition.lang = 'pt-BR';
+    recognition.start();
+
+    document.getElementById('statusTexto')
+    .innerHTML = "🎤 Ouvindo...";
+
+    recognition.onresult = function(e){
+
+        const texto =
+        e.results[0][0].transcript;
+
+        document.getElementById('descricao')
+        .value += texto + " ";
+
+        document.getElementById('statusTexto')
+        .innerHTML = "✅ Texto registrado";
+    };
+
+    recognition.onerror = function(){
+
+        document.getElementById('statusTexto')
+        .innerHTML = "❌ Erro no reconhecimento";
+    }
+
+}
+
+// ==========================
+// PREVIEW FOTO
+// ==========================
+
+document
+.getElementById("foto")
+.addEventListener("change", function(evt){
+
+    let arquivo = evt.target.files[0];
+
+    if(!arquivo) return;
+
+    let reader = new FileReader();
+
+    reader.onload = function(e){
+
+        document
+        .getElementById("preview")
+        .src = e.target.result;
+    }
+
+    reader.readAsDataURL(arquivo);
+});
+
+// ==========================
+// GRAVAÇÃO DE AUDIO
+// ==========================
+
+let mediaRecorder;
+let chunks = [];
+
+document
+.getElementById("btnGravar")
+.onclick = async function(){
+
+    const stream =
+    await navigator.mediaDevices
+    .getUserMedia({audio:true});
+
+    mediaRecorder =
+    new MediaRecorder(stream);
+
+    mediaRecorder.start();
+
+    chunks = [];
+
+    mediaRecorder.ondataavailable =
+    function(e){
+        chunks.push(e.data);
+    }
+
+    alert("Gravação iniciada");
+};
+
+document
+.getElementById("btnParar")
+.onclick = function(){
+
+    mediaRecorder.stop();
+
+    mediaRecorder.onstop = function(){
+
+        const blob =
+        new Blob(chunks,
+        {type:'audio/webm'});
+
+        const audioURL =
+        URL.createObjectURL(blob);
+
+        document
+        .getElementById("audioPlayer")
+        .src = audioURL;
+    }
+
+    alert("Gravação encerrada");
+}
+
+</script>
+
+</body>
+</html>
